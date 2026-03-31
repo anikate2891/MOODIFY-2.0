@@ -1,9 +1,26 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useContext } from 'react'
+import {AuthContext} from '../context/AuthContext'
 
 const Hero = () => {
+  const { logout } = useContext(AuthContext)
+  const navigate = useNavigate()
+
   return (
-    <div className="h-screen flex bg-gray-900 text-white">
+    <div className="h-screen flex bg-gray-900 text-white relative">
       
+      {/* Logout Button */}
+      <button
+        onClick={async () => {
+          await logout()
+          navigate('/login')
+        }}
+        className="absolute top-4 right-4 bg-red-600 px-4 py-1 rounded"
+      >
+        Logout
+      </button>
+
       {/* Left: Camera Section */}
       <div className="w-1/3 flex flex-col items-center justify-center border-r border-gray-700">
         <div className="w-56 h-56 bg-gray-700 flex items-center justify-center rounded-lg">
